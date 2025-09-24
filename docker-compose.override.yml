@@ -1,0 +1,27 @@
+# Override para desarrollo local
+# - Construye la imagen con el Dockerfile local (para incluir tus addons/requirements)
+# - Monta archivos locales y habilita variables extra de dev
+# - No usar en producción
+services:
+  odoo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ODOO_VERSION: ${ODOO_IMAGE_TAG:-18.0}  # Permite fijar versión de Odoo en build
+    environment:
+      ADMIN_PASSWD: ${ADMIN_PASSWD}
+      PYTHONUNBUFFERED: 1
+      # Cargar módulo server-wide (p. ej., sentry_init). Descomenta si lo necesitas.
+      # ODOO_SERVER_WIDE_MODULES: web,sentry_init
+    volumes:
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./addons:/mnt/extra-addons
+      - ./backups:/backups
+    # Habilitar live reload en dev si corresponde (webassets/dev)
+    # command: ["odoo", "-c", "/etc/odoo/odoo.conf", "--dev=all"]
+
+  db:
+    # Exponer Postgres al host para herramientas locales (NO en producción)
+    ports:
+      - "5432:5432"

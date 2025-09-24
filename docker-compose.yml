@@ -1,0 +1,102 @@
+# Odoo local development stack with PostgreSQL and optional pgAdmin
+# - Exposes Odoo on localhost:8069
+# - Persists Postgres data and Odoo filestore in named volumes
+# - Simplificado: sin healthchecks para reducir ruido en dev
+services:
+  db:
+    image: postgres:16
+    container_name: erp_db
+    restart: unless-stopped
+    environment:
+      # Initial DB, user and password (read from .env)
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      # Persistent data directory for Postgres
+      - db_data:/var/lib/postgresql/data
+      # Minimal tuning for dev (adjust for prod)
+      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      # Backups directory shared with host
+      - ./backups:/backups
+    # Use our postgresql.conf instead of image defaults
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    # Optional: expose DB port to host for local tools (NOT recommended in prod)
+    # ports:
+    #   - "5432:5432"
+    networks:
+      - odoo_net
+
+  odoo:
+    # Image can be official (ODOO_IMAGE) or a custom build via docker-compose.override.yml
+    image: ${ODOO_IMAGE:-odoo:18.0}
+    container_name: erp_odoo
+    depends_on:
+      - db
+    restart: unless-stopped
+    # Load env vars from .env (secrets kept out of compose file)
+    env_file:
+      - .env
+    environment:
+      # Odoo config file path inside container
+      ODOO_RC: /etc/odoo/odoo.conf
+      # DB connection for Odoo and for libpq tools (PG*)
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      # Admin password to manage databases from Odoo UI (set in .env)
+      ADMIN_PASSWD: ${ADMIN_PASSWD}
+      # Sentry (optional). If SENTRY_DSN is provided, our sentry_init module will init the SDK
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-development}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-local}
+    volumes:
+      # Odoo filestore (persistent)
+      - odoo_filestore:/var/lib/odoo
+      # Custom addons from the host
+      - ./addons:/mnt/extra-addons
+      # Odoo configuration file
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      # Share backups folder for module-level scripts if needed
+      - ./backups:/backups
+    ports:
+      # Web UI / HTTP API
+      - "8069:8069"
+      # Optional: longpolling port (used with workers/gevent). Uncomment if needed.
+      # - "8072:8072"
+    networks:
+      - odoo_net
+
+  pgadmin:
+    # Optional DB admin UI. Remove if not needed.
+    image: dpage/pgadmin4:8
+    container_name: erp_pgadmin
+    restart: unless-stopped
+    environment:
+      # Default login for pgAdmin (set in .env)
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-change_me}
+    ports:
+      # Access pgAdmin at http://localhost:5050
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - db
+    networks:
+      - odoo_net
+
+# Named volumes for persistent data
+volumes:
+  db_data:
+  odoo_filestore:
+  pgadmin_data:
+
+# Isolated network for the stack
+networks:
+  odoo_net:

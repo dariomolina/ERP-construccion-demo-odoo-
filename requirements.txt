@@ -1,0 +1,8 @@
+# Optional Python deps for Odoo custom modules and monitoring
+sentry-sdk>=2.8.0
+psycopg2-binary>=2.9.9
+# Add your custom module deps below
+
+
+
+

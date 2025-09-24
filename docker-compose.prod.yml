@@ -1,0 +1,72 @@
+# Odoo production-oriented stack (to run behind Nginx/Traefik)
+# - Does not expose ports by default (proxy recommended)
+# - Uses read-only addons mount and readonly config
+# - Simplificado: sin healthchecks
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      # Credentials provided via environment/secret manager
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./backups:/backups
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    networks:
+      - odoo_net
+
+  odoo:
+    # Image built and pushed by CI/CD (override REGISTRY_IMAGE/IMAGE_TAG in env)
+    image: ${REGISTRY_IMAGE:-ghcr.io/yourorg/erp}:${IMAGE_TAG:-latest}
+    depends_on:
+      - db
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Core runtime config and DB connection
+      ODOO_RC: /etc/odoo/odoo.conf
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      ADMIN_PASSWD: ${ADMIN_PASSWD}
+      # Sentry monitoring (optional)
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-unknown}
+    volumes:
+      - odoo_filestore:/var/lib/odoo
+      - ./addons:/mnt/extra-addons:ro
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./backups:/backups
+    # Expose ports only if no proxy is used (not recommended)
+    # ports:
+    #   - "8069:8069"
+    networks:
+      - odoo_net
+      # - web  # Uncomment when using Traefik with an external network
+    # labels:
+    #   - traefik.enable=true
+    #   - traefik.http.routers.odoo.rule=Host(`odoo.tu-dominio.com`)
+    #   - traefik.http.routers.odoo.entrypoints=websecure
+    #   - traefik.http.routers.odoo.tls.certresolver=letsencrypt
+    #   - traefik.http.services.odoo.loadbalancer.server.port=8069
+
+volumes:
+  db_data:
+  odoo_filestore:
+
+networks:
+  odoo_net:
+    driver: bridge
+  # web:
+  #   external: true

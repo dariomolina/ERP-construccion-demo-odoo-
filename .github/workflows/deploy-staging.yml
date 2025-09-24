@@ -1,0 +1,73 @@
+name: Deploy Staging
+
+# Despliegue manual o por tag a entorno de staging
+# - Construye y sube imagen a registry (GHCR por defecto)
+# - Se conecta por SSH al servidor y hace pull + up -d
+# Requiere secretos en el repo: STAGING_HOST, STAGING_USER, STAGING_SSH_KEY, STAGING_PATH
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*.*.*'
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login to registry
+        # Autenticación contra GHCR usando el token del repo
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata (tags, labels)
+        # Genera tags/labels a partir del contexto (branch/tag)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        # Despliega en el servidor remoto usando docker compose
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USER }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            export REGISTRY=${{ env.REGISTRY }}
+            export IMAGE=${{ env.IMAGE_NAME }}
+            export TAG=${{ github.ref_name }}
+            cd ${{ secrets.STAGING_PATH }}
+            docker login $REGISTRY -u ${{ github.actor }} -p ${{ secrets.GITHUB_TOKEN }}
+            # Actualiza la referencia de imagen en docker-compose.yml (ajusta la ruta si usas otro archivo)
+            sed -i "s#image: .*odoo:.*#image: ${REGISTRY}/${IMAGE}:${TAG}#" docker-compose.yml || true
+            docker compose pull
+            docker compose up -d
+            docker system prune -f

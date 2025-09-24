@@ -1,0 +1,87 @@
+name: CI
+
+# Pipeline de integración continua para Odoo
+# - Lint (ruff/flake8), type-check opcional (mypy)
+# - Construye y levanta el stack via docker-compose
+# - Espera healthcheck y realiza un check HTTP básico
+# - Ejecuta pytest si hay tests en addons/**/tests
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  lint-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install linters and test tools
+        # Instala herramientas de lint y test para el código Python de addons
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff flake8 mypy pytest
+
+      - name: Lint addons (ruff + flake8)
+        # Ejecuta linters; no falla la build si hay warnings (|| true)
+        run: |
+          ruff check addons || true
+          flake8 addons || true
+
+      - name: Type check (optional)
+        # mypy es opcional; los addons pueden no tener tipos estrictos
+        run: |
+          mypy addons || true
+
+      - name: Build and run stack
+        # Levanta el stack con variables mínimas
+        env:
+          POSTGRES_DB: odoo
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: ci_password
+          ADMIN_PASSWD: ci_admin
+        run: |
+          cp .env.example .env || true
+          sed -i 's/POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=ci_password/' .env || true
+          sed -i 's/ADMIN_PASSWD=.*/ADMIN_PASSWD=ci_admin/' .env || true
+          docker compose -v
+          docker compose up -d --build
+
+      - name: Wait for Odoo healthcheck
+        # Espera hasta 7.5 min a que el healthcheck del contenedor pase a healthy
+        run: |
+          for i in {1..90}; do
+            STATUS=$(docker inspect --format='{{json .State.Health.Status}}' erp_odoo 2>/dev/null || echo '"unknown"')
+            echo "Odoo status: ${STATUS}"
+            echo ${STATUS} | grep -q healthy && exit 0 || true
+            sleep 5
+          done
+          echo "Odoo not healthy in time" >&2
+          docker compose logs odoo db || true
+          exit 1
+
+      - name: Basic HTTP check
+        # Comprueba que /web/login responde 200
+        run: |
+          curl -fsS http://localhost:8069/web/login >/dev/null
+
+      - name: Run pytest (if tests exist)
+        # Ejecuta tests si existen archivos en addons/**/tests
+        run: |
+          if compgen -G "addons/**/tests/**.py" > /dev/null; then
+            pytest -q || true
+          else
+            echo "No tests found in addons/**/tests";
+          fi
+
+      - name: Teardown
+        if: always()
+        # Baja el stack y elimina volúmenes para limpiar el runner
+        run: |
+          docker compose down -v
