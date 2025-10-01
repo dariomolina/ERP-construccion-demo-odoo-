@@ -1,0 +1,7 @@
+<odoo>
+  <menuitem id="menu_agobras_root" name="Obras" sequence="30" groups="agobras_base.group_admin,agobras_base.group_jefe_obra,agobras_base.group_compras,agobras_base.group_certificados,agobras_base.group_conta"/>
+  <menuitem id="menu_agobras_catalog" name="Catálogo" parent="menu_agobras_root" sequence="10"/>
+  <!-- Los menús que referencian acciones se definen en los archivos de vistas correspondientes
+       (rubro_views.xml y product_views.xml) para asegurar orden de carga. -->
+</odoo>
+

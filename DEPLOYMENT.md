@@ -99,3 +99,9 @@ docker compose exec odoo odoo -u all -d <DB_NAME> --stop-after-init
 
 
 
+
+
+
+
+
+

@@ -1,0 +1,22 @@
+<odoo>
+  <data noupdate="1">
+    <!-- Productos de ejemplo (Origen: sección 10) -->
+    <record id="product_cemento_50kg" model="agobras.product">
+      <field name="x_code">P-001</field>
+      <field name="name">Cemento 50kg</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="category_id" ref="agobras_base.rubro_materiales"/>
+      <field name="product_type">material</field>
+      <field name="cac_applies">1</field>
+    </record>
+    <record id="product_jornal_albanil" model="agobras.product">
+      <field name="x_code">MO-ALBA</field>
+      <field name="name">Jornal Albañil (jornada)</field>
+      <field name="uom_id" ref="uom.product_uom_hour"/>
+      <field name="category_id" ref="agobras_base.rubro_mano_obra"/>
+      <field name="product_type">mano_obra</field>
+      <field name="cac_applies">0</field>
+    </record>
+  </data>
+</odoo>
+

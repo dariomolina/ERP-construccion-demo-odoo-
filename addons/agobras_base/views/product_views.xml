@@ -1,0 +1,69 @@
+<odoo>
+  <record id="view_agobras_product_tree" model="ir.ui.view">
+    <field name="name">agobras.product.list</field>
+    <field name="model">agobras.product</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="x_code"/>
+        <field name="name"/>
+        <field name="product_type"/>
+        <field name="uom_id"/>
+        <field name="category_id"/>
+        <field name="purchase_type"/>
+        <field name="cac_applies"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_agobras_product_form" model="ir.ui.view">
+    <field name="name">agobras.product.form</field>
+    <field name="model">agobras.product</field>
+    <field name="arch" type="xml">
+      <form string="Producto de obra">
+        <sheet>
+          <group>
+            <group>
+              <field name="x_code"/>
+              <field name="name"/>
+              <field name="product_type"/>
+              <field name="uom_id"/>
+              <field name="category_id"/>
+            </group>
+            <group>
+              <field name="purchase_type"/>
+              <field name="cac_applies"/>
+              <field name="cac_last_update"/>
+              <field name="currency_id"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Precios">
+              <field name="price_history_ids">
+                <list editable="bottom">
+                  <field name="vendor_id"/>
+                  <field name="price"/>
+                  <field name="currency_id"/>
+                  <field name="date"/>
+                  <field name="note"/>
+                </list>
+              </field>
+            </page>
+            <page string="Extra">
+              <field name="x_extra" widget="json"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_agobras_product" model="ir.actions.act_window">
+    <field name="name">Productos</field>
+    <field name="res_model">agobras.product</field>
+    <field name="view_mode">list,form</field>
+    <field name="context">{"search_default_group_by_category": 1}</field>
+  </record>
+
+  <menuitem id="menu_agobras_products" name="Productos" parent="menu_agobras_catalog" action="action_agobras_product"/>
+</odoo>
+

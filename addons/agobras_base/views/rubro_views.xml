@@ -1,0 +1,41 @@
+<odoo>
+  <record id="view_agobras_rubro_tree" model="ir.ui.view">
+    <field name="name">agobras.rubro.list</field>
+    <field name="model">agobras.rubro</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="parent_id"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_agobras_rubro_form" model="ir.ui.view">
+    <field name="name">agobras.rubro.form</field>
+    <field name="model">agobras.rubro</field>
+    <field name="arch" type="xml">
+      <form string="Rubro">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="code"/>
+            <field name="parent_id"/>
+            <field name="description"/>
+            <field name="active"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_agobras_rubro" model="ir.actions.act_window">
+    <field name="name">Rubros</field>
+    <field name="res_model">agobras.rubro</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_agobras_rubros" name="Rubros" parent="menu_agobras_catalog" action="action_agobras_rubro"/>
+</odoo>
+

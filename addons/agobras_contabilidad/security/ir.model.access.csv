@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_move_line_budget_link_conta,account.move.line budget link,model_account_move_line,agobras_base.group_conta,1,1,1,0
+

@@ -1,0 +1,36 @@
+<odoo>
+  <record id="view_agobras_cac_tree" model="ir.ui.view">
+    <field name="name">agobras.index.cac.list</field>
+    <field name="model">agobras.index.cac</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="period"/>
+        <field name="cac_value"/>
+        <field name="variation"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_agobras_cac_form" model="ir.ui.view">
+    <field name="name">agobras.index.cac.form</field>
+    <field name="model">agobras.index.cac</field>
+    <field name="arch" type="xml">
+      <form string="Índice CAC">
+        <sheet>
+          <group>
+            <field name="period"/>
+            <field name="cac_value"/>
+            <field name="variation"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_agobras_cac" model="ir.actions.act_window">
+    <field name="name">Índice CAC</field>
+    <field name="res_model">agobras.index.cac</field>
+    <field name="view_mode">list,form</field>
+  </record>
+</odoo>
+

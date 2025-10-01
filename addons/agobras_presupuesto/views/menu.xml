@@ -1,0 +1,6 @@
+<odoo>
+  <menuitem id="menu_agobras_presupuesto" name="Presupuestos" parent="agobras_base.menu_agobras_root" sequence="20"/>
+  <menuitem id="menu_agobras_presupuesto_items" name="Líneas de Presupuesto" parent="menu_agobras_presupuesto" action="action_agobras_budget_lines" sequence="20"/>
+  <menuitem id="menu_agobras_presupuesto_budgets" name="Presupuestos" parent="menu_agobras_presupuesto" action="action_agobras_budget" sequence="10"/>
+</odoo>
+

@@ -1,0 +1,5 @@
+<odoo>
+  <menuitem id="menu_agobras_indices" name="Índices (CAC)" parent="agobras_base.menu_agobras_root" sequence="40"/>
+  <menuitem id="menu_cac_list" name="Índice CAC" parent="menu_agobras_indices" action="action_agobras_cac"/>
+</odoo>
+

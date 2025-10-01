@@ -1,0 +1,4 @@
+<odoo>
+  <menuitem id="menu_agobras_bim" name="BIM / Import" parent="agobras_base.menu_agobras_root" sequence="60"/>
+</odoo>
+

@@ -1,0 +1,29 @@
+<odoo>
+  <data noupdate="1">
+    <record id="group_admin" model="res.groups">
+      <field name="name">AgObras Admin</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_jefe_obra" model="res.groups">
+      <field name="name">AgObras Jefe de Obra</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_compras" model="res.groups">
+      <field name="name">AgObras Compras</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_certificados" model="res.groups">
+      <field name="name">AgObras Certificados</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_conta" model="res.groups">
+      <field name="name">AgObras Contabilidad</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+  </data>
+</odoo>
+

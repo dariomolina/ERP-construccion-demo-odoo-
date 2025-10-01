@@ -1,0 +1,14 @@
+<odoo>
+  <data noupdate="1">
+    <record id="progress_sample_1" model="agobras.progress">
+      <field name="date">2025-10-01</field>
+      <field name="rubro_id" ref="agobras_base.rubro_mamposteria"/>
+      <field name="budget_line_id" ref="agobras_presupuesto.budget_line_331"/>
+      <field name="plant">1</field>
+      <field name="qty_executed">120</field>
+      <field name="unit">m2</field>
+      <field name="certified">1</field>
+    </record>
+  </data>
+</odoo>
+

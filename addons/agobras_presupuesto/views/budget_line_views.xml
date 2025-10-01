@@ -1,0 +1,70 @@
+<odoo>
+  <record id="view_agobras_budget_line_tree" model="ir.ui.view">
+    <field name="name">agobras.budget.line.list</field>
+    <field name="model">agobras.budget.line</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="budget_id"/>
+        <field name="rubro_id"/>
+        <field name="item_code"/>
+        <field name="description"/>
+        <field name="plant"/>
+        <field name="qty_estimated"/>
+        <field name="unit_price_material"/>
+        <field name="unit_price_labour"/>
+        <field name="cost_total"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_agobras_budget_line_form" model="ir.ui.view">
+    <field name="name">agobras.budget.line.form</field>
+    <field name="model">agobras.budget.line</field>
+    <field name="arch" type="xml">
+      <form string="Línea de Presupuesto">
+        <sheet>
+          <group>
+            <group>
+              <field name="budget_id"/>
+              <field name="rubro_id"/>
+              <field name="product_id"/>
+              <field name="item_code"/>
+              <field name="description"/>
+            </group>
+            <group>
+              <field name="unit"/>
+              <field name="plant"/>
+              <field name="qty_estimated"/>
+              <field name="indirect_pct"/>
+              <field name="tax_pct"/>
+            </group>
+          </group>
+          <group>
+            <group string="Precios unitarios">
+              <field name="unit_price_material"/>
+              <field name="unit_price_labour"/>
+              <field name="cac_index_applied"/>
+              <field name="adjusted_unit_price" readonly="1"/>
+            </group>
+            <group string="Costos">
+              <field name="cost_material" readonly="1"/>
+              <field name="cost_labour" readonly="1"/>
+              <field name="cost_direct" readonly="1"/>
+              <field name="cost_indirect" readonly="1"/>
+              <field name="taxes" readonly="1"/>
+              <field name="cost_total" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_agobras_budget_lines" model="ir.actions.act_window">
+    <field name="name">Líneas de Presupuesto</field>
+    <field name="res_model">agobras.budget.line</field>
+    <field name="view_mode">list,form</field>
+    <field name="context">{"search_default_group_by_budget": 1}</field>
+  </record>
+</odoo>
+

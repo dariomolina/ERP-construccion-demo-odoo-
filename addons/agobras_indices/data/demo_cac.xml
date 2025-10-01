@@ -1,0 +1,15 @@
+<odoo>
+  <data noupdate="1">
+    <record id="cac_2025_06" model="agobras.index.cac">
+      <field name="period">2025-06-01</field>
+      <field name="cac_value">1.05</field>
+      <field name="variation">0.012</field>
+    </record>
+    <record id="cac_2025_05" model="agobras.index.cac">
+      <field name="period">2025-05-01</field>
+      <field name="cac_value">1.038</field>
+      <field name="variation">0.010</field>
+    </record>
+  </data>
+</odoo>
+

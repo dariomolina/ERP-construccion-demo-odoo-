@@ -1,0 +1,6 @@
+<odoo>
+  <menuitem id="menu_agobras_avance" name="Avances" parent="agobras_base.menu_agobras_root" sequence="30"/>
+  <menuitem id="menu_agobras_progress" name="Avances" parent="menu_agobras_avance" action="action_agobras_progress"/>
+  <menuitem id="menu_agobras_certificates" name="Certificados" parent="menu_agobras_avance" action="action_agobras_certificate"/>
+</odoo>
+

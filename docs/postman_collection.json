@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "AgObras API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear avance",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8069/agobras/api/avances", "protocol": "http", "host": ["localhost"], "port": "8069", "path": ["agobras", "api", "avances"]},
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"2025-10-01\",\n  \"budget_line_id\": 1,\n  \"qty_executed\": 120,\n  \"unit\": \"m2\",\n  \"plant\": \"1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Curva S",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8069/agobras/api/dashboard/curva_s?project_id=1&period=monthly", "protocol": "http", "host": ["localhost"], "port": "8069", "path": ["agobras", "api", "dashboard", "curva_s"], "query": [{"key": "project_id", "value": "1"}, {"key": "period", "value": "monthly"}]}
+      }
+    },
+    {
+      "name": "Líneas de presupuesto",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8069/agobras/api/presupuesto/1/lines?version=ajustada", "protocol": "http", "host": ["localhost"], "port": "8069", "path": ["agobras", "api", "presupuesto", "1", "lines"], "query": [{"key": "version", "value": "ajustada"}]}
+      }
+    },
+    {
+      "name": "Importación BIM (CSV base64)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8069/agobras/api/bim/import", "protocol": "http", "host": ["localhost"], "port": "8069", "path": ["agobras", "api", "bim", "import"]},
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"file\": \"<BASE64>\",\n  \"project_id\": 1\n}"
+        }
+      }
+    }
+  ]
+}
+

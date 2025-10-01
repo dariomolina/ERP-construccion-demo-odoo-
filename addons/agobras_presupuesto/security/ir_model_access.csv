@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_agobras_budget_admin,agobras.budget admin,model_agobras_budget,agobras_base.group_admin,1,1,1,1
+access_agobras_budget_line_admin,agobras.budget.line admin,model_agobras_budget_line,agobras_base.group_admin,1,1,1,1
+access_agobras_budget_user,agobras.budget user,model_agobras_budget,agobras_base.group_jefe_obra,1,0,0,0
+access_agobras_budget_line_user,agobras.budget.line user,model_agobras_budget_line,agobras_base.group_jefe_obra,1,0,0,0
+

@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_agobras_rubro_admin,agobras.rubro admin,model_agobras_rubro,agobras_base.group_admin,1,1,1,1
+access_agobras_product_admin,agobras.product admin,model_agobras_product,agobras_base.group_admin,1,1,1,1
+access_agobras_product_price_admin,agobras.product.price admin,model_agobras_product_price,agobras_base.group_admin,1,1,1,1
+access_agobras_rubro_user,agobras.rubro user,model_agobras_rubro,agobras_base.group_jefe_obra,1,0,0,0
+access_agobras_product_user,agobras.product user,model_agobras_product,agobras_base.group_jefe_obra,1,0,0,0
+access_agobras_product_price_user,agobras.product.price user,model_agobras_product_price,agobras_base.group_jefe_obra,1,0,0,0
+

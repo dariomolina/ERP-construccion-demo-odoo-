@@ -1,0 +1,62 @@
+<odoo>
+  <record id="view_agobras_certificate_tree" model="ir.ui.view">
+    <field name="name">agobras.certificate.list</field>
+    <field name="model">agobras.certificate</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="date"/>
+        <field name="contractor_id"/>
+        <field name="amount_certified"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_agobras_certificate_form" model="ir.ui.view">
+    <field name="name">agobras.certificate.form</field>
+    <field name="model">agobras.certificate</field>
+    <field name="arch" type="xml">
+      <form string="Certificación">
+        <header>
+          <button name="action_approve" type="object" string="Aprobar" invisible="state != 'draft'" class="btn-primary"/>
+          <button name="action_mark_paid" type="object" string="Marcar Pagado" invisible="state != 'approved'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="date"/>
+              <field name="contractor_id"/>
+              <field name="currency_id"/>
+            </group>
+            <group>
+              <field name="amount_certified" readonly="1"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Avances">
+              <field name="progress_line_ids" context="{'default_certified': True}">
+                <list editable="bottom">
+                  <field name="date"/>
+                  <field name="budget_line_id"/>
+                  <field name="qty_executed"/>
+                  <field name="percent_of_line"/>
+                  <field name="certified"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_agobras_certificate" model="ir.actions.act_window">
+    <field name="name">Certificados</field>
+    <field name="res_model">agobras.certificate</field>
+    <field name="view_mode">list,form</field>
+  </record>
+</odoo>
+
