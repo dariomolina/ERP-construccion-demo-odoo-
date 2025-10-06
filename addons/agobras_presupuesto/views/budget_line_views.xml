@@ -5,6 +5,7 @@
     <field name="arch" type="xml">
       <list>
         <field name="budget_id"/>
+        <field name="cost_type" string="Tipo de Costo"/>
         <field name="rubro_id"/>
         <field name="item_code"/>
         <field name="description"/>
@@ -32,6 +33,7 @@
               <field name="description"/>
             </group>
             <group>
+              <field name="cost_type" string="Tipo de Costo"/>
               <field name="unit"/>
               <field name="plant"/>
               <field name="qty_estimated"/>

@@ -1,0 +1,228 @@
+<odoo>
+  <data noupdate="1">
+    <record id="rubro_1" model="agobras.rubro">
+      <field name="code">1</field>
+      <field name="name">Tareas Preliminares</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_2" model="agobras.rubro">
+      <field name="code">2</field>
+      <field name="name">Excavaciones + Mov. de suelo</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_3" model="agobras.rubro">
+      <field name="code">3</field>
+      <field name="name">Fundaciones + Estructura</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_4" model="agobras.rubro">
+      <field name="code">4</field>
+      <field name="name">Albañileria (solo mat)</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_5" model="agobras.rubro">
+      <field name="code">5</field>
+      <field name="name">Albañileria (gente propia)</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_6" model="agobras.rubro">
+      <field name="code">6</field>
+      <field name="name">Mamposteria (solo mo)</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_7" model="agobras.rubro">
+      <field name="code">7</field>
+      <field name="name">Revoques interiores (solo mo)</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_8" model="agobras.rubro">
+      <field name="code">8</field>
+      <field name="name">Revoques exteriores (solo mo)</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_9" model="agobras.rubro">
+      <field name="code">9</field>
+      <field name="name">Contrapisos y carpetas (solo mo)</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_10" model="agobras.rubro">
+      <field name="code">10</field>
+      <field name="name">Yeso</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_11" model="agobras.rubro">
+      <field name="code">11</field>
+      <field name="name">Solados y revestimientos</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_12" model="agobras.rubro">
+      <field name="code">12</field>
+      <field name="name">Impermeabilizaciones</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_13" model="agobras.rubro">
+      <field name="code">13</field>
+      <field name="name">Obra Seca</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_14" model="agobras.rubro">
+      <field name="code">14</field>
+      <field name="name">Madera</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_15" model="agobras.rubro">
+      <field name="code">15</field>
+      <field name="name">Aluminio</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_16" model="agobras.rubro">
+      <field name="code">16</field>
+      <field name="name">Amoblamientos</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_17" model="agobras.rubro">
+      <field name="code">17</field>
+      <field name="name">Vidrios y espejos</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_18" model="agobras.rubro">
+      <field name="code">18</field>
+      <field name="name">Mesadas</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_19" model="agobras.rubro">
+      <field name="code">19</field>
+      <field name="name">Herreria</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_20" model="agobras.rubro">
+      <field name="code">20</field>
+      <field name="name">Inst electrica</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_21" model="agobras.rubro">
+      <field name="code">21</field>
+      <field name="name">Inst. sanit y gas (solo mat)</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_22" model="agobras.rubro">
+      <field name="code">22</field>
+      <field name="name">Cloaca y Pluvial</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_23" model="agobras.rubro">
+      <field name="code">23</field>
+      <field name="name">Agua fria y caliente</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_24" model="agobras.rubro">
+      <field name="code">24</field>
+      <field name="name">Gas (incluye montante + cuadro regul.)</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_25" model="agobras.rubro">
+      <field name="code">25</field>
+      <field name="name">Pre inst. calefacción</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_26" model="agobras.rubro">
+      <field name="code">26</field>
+      <field name="name">Artefactos sanitarios y griferias</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_27" model="agobras.rubro">
+      <field name="code">27</field>
+      <field name="name">Artefactos de gas + Calefacción</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_28" model="agobras.rubro">
+      <field name="code">28</field>
+      <field name="name">Aire Acondicionado</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_29" model="agobras.rubro">
+      <field name="code">29</field>
+      <field name="name">Inst. contra incendios</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_30" model="agobras.rubro">
+      <field name="code">30</field>
+      <field name="name">Pintura</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_31" model="agobras.rubro">
+      <field name="code">31</field>
+      <field name="name">Ascensores</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_32" model="agobras.rubro">
+      <field name="code">32</field>
+      <field name="name">Grupo electrogeno</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_33" model="agobras.rubro">
+      <field name="code">33</field>
+      <field name="name">Asadores electricos</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_34" model="agobras.rubro">
+      <field name="code">34</field>
+      <field name="name">Fletes</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_35" model="agobras.rubro">
+      <field name="code">35</field>
+      <field name="name">Contenedores</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_36" model="agobras.rubro">
+      <field name="code">36</field>
+      <field name="name">Limpieza general para la entrega</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_37" model="agobras.rubro">
+      <field name="code">37</field>
+      <field name="name">Higiene y seguridad</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_38" model="agobras.rubro">
+      <field name="code">38</field>
+      <field name="name">Caja chica</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_39" model="agobras.rubro">
+      <field name="code">39</field>
+      <field name="name">Pos-venta</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_40" model="agobras.rubro">
+      <field name="code">40</field>
+      <field name="name">HORAS AYUDANTE:  Picado con martillo+ Limpieza + curado de cañerias + ayuda de gremios y guinche</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_41" model="agobras.rubro">
+      <field name="code">41</field>
+      <field name="name">Porteria</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_42" model="agobras.rubro">
+      <field name="code">42</field>
+      <field name="name">Imprevistos</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_43" model="agobras.rubro">
+      <field name="code">43</field>
+      <field name="name">Tramites varios (Permisos,etc)</field>
+      <field name="active">1</field>
+    </record>
+    <record id="rubro_44" model="agobras.rubro">
+      <field name="code">44</field>
+      <field name="name">Herramientas e insumos (solo mat)</field>
+      <field name="active">1</field>
+    </record>
+  </data>
+  
+</odoo>
+
+
+

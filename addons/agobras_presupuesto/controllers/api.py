@@ -7,15 +7,7 @@ class AgobrasPresupuestoAPI(http.Controller):
     def budget_lines(self, budget_id, version=None, **kw):
         domain = [("budget_id", "=", budget_id)]
         if version:
-            budget = request.env["agobras.budget"].sudo().browse(budget_id)
-            if budget.exists() and budget.version != version:
-                # Buscar otra versión con mismo nombre base
-                b = request.env["agobras.budget"].sudo().search([
-                    ("project_id", "=", budget.project_id.id),
-                    ("name", "ilike", budget.name.split(" - ")[0])
-                ], limit=1)
-                if b:
-                    domain = [("budget_id", "=", b.id)]
+            domain.append(("cost_type", "=", version))
         lines = request.env["agobras.budget.line"].sudo().search(domain)
         res = []
         for l in lines:

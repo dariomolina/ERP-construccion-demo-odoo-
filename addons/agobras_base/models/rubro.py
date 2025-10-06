@@ -3,12 +3,13 @@ from odoo import api, fields, models
 
 class AgobrasRubro(models.Model):
     _name = "agobras.rubro"
-    _description = "Rubro de obra (Origen: hoja 'lista despl')"
+    _description = "Rubro de obra"
+    _sql_constraints = [
+        ("agobras_rubro_code_unique", "unique(code)", "El código debe ser único."),
+    ]
 
+    code = fields.Integer(index=True)
     name = fields.Char(required=True)
-    code = fields.Char(index=True)
     description = fields.Text()
-    parent_id = fields.Many2one("agobras.rubro", string="Rubro padre", index=True)
-    child_ids = fields.One2many("agobras.rubro", "parent_id", string="Subrubros")
     active = fields.Boolean(default=True)
 

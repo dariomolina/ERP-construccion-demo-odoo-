@@ -8,6 +8,7 @@
     "depends": ["account", "agobras_avance", "agobras_presupuesto"],
     "data": [
         "security/ir.model.access.csv",
+        "views/menu.xml",
         "views/account_move_inherit_views.xml",
         "data/journal_data.xml"
     ],

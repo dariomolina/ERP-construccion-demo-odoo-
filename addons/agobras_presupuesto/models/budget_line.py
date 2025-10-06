@@ -38,6 +38,16 @@ class AgobrasBudgetLine(models.Model):
     cac_applies = fields.Boolean(related="product_id.cac_applies", store=True)
     x_extra = fields.Json()
 
+    cost_type = fields.Selection(
+        [
+            ("materiales", "MATERIALES"),
+            ("mano de obra", "MANO DE OBRA"),
+            ("general", "GENERAL"),
+        ],
+        default="materiales",
+        string="Tipo de Costo",
+    )
+
     @api.depends(
         "qty_estimated",
         "unit_price_material",

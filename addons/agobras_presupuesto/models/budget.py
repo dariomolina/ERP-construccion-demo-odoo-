@@ -7,14 +7,6 @@ class AgobrasBudget(models.Model):
 
     name = fields.Char(required=True)
     project_id = fields.Many2one("project.project", string="Proyecto", index=True)
-    version = fields.Selection(
-        [
-            ("inicial", "Inicial"),
-            ("ajustada", "Ajustada"),
-            ("ejecutada", "Ejecutada"),
-        ],
-        default="inicial",
-    )
     date_start = fields.Date()
     date_end = fields.Date()
     state = fields.Selection(
@@ -61,7 +53,6 @@ class AgobrasBudget(models.Model):
         self.ensure_one()
         new = self.copy({
             "name": f"{self.name} - {new_version.upper()}",
-            "version": new_version,
             "state": "adjusted" if new_version == "ajustada" else self.state,
         })
         return new

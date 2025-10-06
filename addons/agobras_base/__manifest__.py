@@ -15,14 +15,12 @@
     "data": [
         "security/security.xml",
         "security/ir.model.access.csv",
-        "data/rubros.xml",
+        "data/rubros_catalog.xml",
         "views/menu.xml",
         "views/rubro_views.xml",
         "views/product_views.xml"
     ],
     "demo": [
-        "data/demo_rubros.xml",
-        "data/demo_products.xml"
     ],
     "application": True,
 }

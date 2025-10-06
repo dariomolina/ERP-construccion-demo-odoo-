@@ -1,5 +1,10 @@
 <odoo>
-  <menuitem id="menu_agobras_indices" name="Índices (CAC)" parent="agobras_base.menu_agobras_root" sequence="40"/>
+  <record id="action_agobras_cac_root" model="ir.actions.act_window">
+    <field name="name">Índices CAC</field>
+    <field name="res_model">agobras.index.cac</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_agobras_indices" name="Índices (CAC)" parent="agobras_base.menu_agobras_root" sequence="40" action="action_agobras_cac_root"/>
   <menuitem id="menu_cac_list" name="Índice CAC" parent="menu_agobras_indices" action="action_agobras_cac"/>
 </odoo>
 

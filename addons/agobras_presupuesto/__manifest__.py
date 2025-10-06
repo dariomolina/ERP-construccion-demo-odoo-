@@ -11,7 +11,6 @@
         "views/budget_views.xml",
         "views/budget_line_views.xml",
         "views/menu.xml",
-        "data/demo_budget.xml"
     ],
     "demo": [],
     "application": True,
