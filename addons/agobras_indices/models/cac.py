@@ -7,8 +7,12 @@ class AgobrasIndexCAC(models.Model):
     _order = "period desc"
 
     period = fields.Date(string="Periodo (1ro del mes)", required=True)
-    cac_value = fields.Float(required=True)
-    variation = fields.Float(help="Variación vs mes anterior (%)")
+    cac_general_value = fields.Float(required=True, help="CAC general (%)")
+    variation_cac_general_last_month = fields.Float(help="Variación General mes anterior (%)")
+    cac_material_value = fields.Float(required=True, help="CAC para Materiales (%)")
+    variation_cac_material_last_month = fields.Float(help="Variación Materiales mes anterior (%)")
+    cac_labor_value = fields.Float(required=True, help="CAC para Mano de Obra (%)")
+    variation_cac_labor_last_month = fields.Float(help="Variación Mano de Obra mes anterior (%)")
 
     _sql_constraints = [
         ("agobras_cac_period_uniq", "unique(period)", "Ya existe un índice para el período."),
@@ -28,7 +32,7 @@ class AgobrasIndexCAC(models.Model):
             if not b.line_ids.filtered("cac_applies"):
                 continue
             new_b = b.copy_as_version("ajustada")
-            new_b.line_ids.apply_cac_adjustment(latest.cac_value, b.cac_base_value or 1.0)
+            new_b.line_ids.apply_cac_adjustment(latest.cac_general_value, b.cac_base_value or 1.0)
 
 
 class AgobrasBudgetLineCAC(models.Model):
@@ -54,7 +58,7 @@ class AgobrasBudgetCACWizard(models.TransientModel):
         period = self.period_id
         # Crear nueva versión ajustada y aplicar factor CAC en líneas
         new_budget = budget.copy_as_version("ajustada")
-        new_budget.line_ids.apply_cac_adjustment(period.cac_value, budget.cac_base_value or 1.0)
+        new_budget.line_ids.apply_cac_adjustment(period.cac_general_value, budget.cac_base_value or 1.0)
         return {
             "type": "ir.actions.act_window",
             "res_model": "agobras.budget",

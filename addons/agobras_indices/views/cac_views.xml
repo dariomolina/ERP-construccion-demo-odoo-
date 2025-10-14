@@ -4,9 +4,13 @@
     <field name="model">agobras.index.cac</field>
     <field name="arch" type="xml">
       <list>
-        <field name="period"/>
-        <field name="cac_value"/>
-        <field name="variation"/>
+        <field name="period" string="Periodo"/>
+        <field name="cac_general_value" string="CAC General (%)"/>
+        <field name="variation_cac_general_last_month" string="Var. CAC General mes ant. (%)"/>
+        <field name="cac_material_value" string="CAC Materiales (%)"/>
+        <field name="variation_cac_material_last_month" string="Var. CAC Materiales mes ant. (%)"/>
+        <field name="cac_labor_value" string="CAC Mano de Obra (%)"/>
+        <field name="variation_cac_labor_last_month" string="Var. CAC Mano de Obra mes ant. (%)"/>
       </list>
     </field>
   </record>
@@ -18,9 +22,17 @@
       <form string="Índice CAC">
         <sheet>
           <group>
-            <field name="period"/>
-            <field name="cac_value"/>
-            <field name="variation"/>
+            <field name="period" string="Periodo (1ro del mes)"/>
+            <field name="cac_general_value" string="CAC General (%)"/>
+          </group>
+          <group>
+            <field name="variation_cac_general_last_month" string="Variación CAC General mes anterior (%)"/>
+          </group>
+          <group>
+            <field name="cac_material_value" string="CAC Materiales (%)"/>
+            <field name="variation_cac_material_last_month" string="Variación Materiales mes anterior (%)"/>
+            <field name="cac_labor_value" string="CAC Mano de Obra (%)"/>
+            <field name="variation_cac_labor_last_month" string="Variación Mano de Obra mes anterior (%)"/>
           </group>
         </sheet>
       </form>

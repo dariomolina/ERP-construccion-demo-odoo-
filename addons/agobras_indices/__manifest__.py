@@ -1,7 +1,7 @@
 {
     "name": "AgObras Índices CAC",
     "summary": "Índice CAC y ajuste de presupuestos",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "author": "AgObras",
     "license": "LGPL-3",
     "category": "Project/Construction",

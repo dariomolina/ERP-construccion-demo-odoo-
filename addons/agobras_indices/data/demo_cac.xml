@@ -1,15 +1,804 @@
 <odoo>
   <data noupdate="1">
-    <record id="cac_2025_06" model="agobras.index.cac">
-      <field name="period">2025-06-01</field>
-      <field name="cac_value">1.05</field>
-      <field name="variation">0.012</field>
+    <record id="cac_2019_01" model="agobras.index.cac">
+      <field name="period">2019-01-01</field>
+      <field name="cac_general_value">339.30</field>
+      <field name="variation_cac_general_last_month">0</field>
+      <field name="cac_material_value">353.60</field>
+      <field name="variation_cac_material_last_month">0</field>
+      <field name="cac_labor_value">318.20</field>
+      <field name="variation_cac_labor_last_month">0</field>
     </record>
+
+    <record id="cac_2019_02" model="agobras.index.cac">
+      <field name="period">2019-02-01</field>
+      <field name="cac_general_value">346.10</field>
+      <field name="variation_cac_general_last_month">2</field>
+      <field name="cac_material_value">364.30</field>
+      <field name="variation_cac_material_last_month">3</field>
+      <field name="cac_labor_value">319.30</field>
+      <field name="variation_cac_labor_last_month">0.3</field>
+    </record>
+
+    <record id="cac_2019_03" model="agobras.index.cac">
+      <field name="period">2019-03-01</field>
+      <field name="cac_general_value">361.00</field>
+      <field name="variation_cac_general_last_month">4.3</field>
+      <field name="cac_material_value">382.00</field>
+      <field name="variation_cac_material_last_month">4.9</field>
+      <field name="cac_labor_value">330.10</field>
+      <field name="variation_cac_labor_last_month">3.4</field>
+    </record>
+
+    <record id="cac_2019_04" model="agobras.index.cac">
+      <field name="period">2019-04-01</field>
+      <field name="cac_general_value">381.50</field>
+      <field name="variation_cac_general_last_month">5.7</field>
+      <field name="cac_material_value">394.80</field>
+      <field name="variation_cac_material_last_month">3.4</field>
+      <field name="cac_labor_value">361.90</field>
+      <field name="variation_cac_labor_last_month">9.6</field>
+    </record>
+
+    <record id="cac_2019_05" model="agobras.index.cac">
+      <field name="period">2019-05-01</field>
+      <field name="cac_general_value">395.60</field>
+      <field name="variation_cac_general_last_month">3.7</field>
+      <field name="cac_material_value">404.80</field>
+      <field name="variation_cac_material_last_month">2.5</field>
+      <field name="cac_labor_value">382.30</field>
+      <field name="variation_cac_labor_last_month">5.6</field>
+    </record>
+
+    <record id="cac_2019_06" model="agobras.index.cac">
+      <field name="period">2019-06-01</field>
+      <field name="cac_general_value">400.90</field>
+      <field name="variation_cac_general_last_month">1.3</field>
+      <field name="cac_material_value">413.50</field>
+      <field name="variation_cac_material_last_month">2.1</field>
+      <field name="cac_labor_value">382.40</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2019_07" model="agobras.index.cac">
+      <field name="period">2019-07-01</field>
+      <field name="cac_general_value">410.70</field>
+      <field name="variation_cac_general_last_month">2.4</field>
+      <field name="cac_material_value">418.70</field>
+      <field name="variation_cac_material_last_month">1.3</field>
+      <field name="cac_labor_value">398.90</field>
+      <field name="variation_cac_labor_last_month">4.3</field>
+    </record>
+
+    <record id="cac_2019_08" model="agobras.index.cac">
+      <field name="period">2019-08-01</field>
+      <field name="cac_general_value">453.40</field>
+      <field name="variation_cac_general_last_month">10.4</field>
+      <field name="cac_material_value">480.90</field>
+      <field name="variation_cac_material_last_month">14.9</field>
+      <field name="cac_labor_value">412.90</field>
+      <field name="variation_cac_labor_last_month">3.5</field>
+    </record>
+
+    <record id="cac_2019_09" model="agobras.index.cac">
+      <field name="period">2019-09-01</field>
+      <field name="cac_general_value">459.00</field>
+      <field name="variation_cac_general_last_month">1.2</field>
+      <field name="cac_material_value">490.50</field>
+      <field name="variation_cac_material_last_month">2</field>
+      <field name="cac_labor_value">412.90</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2019_10" model="agobras.index.cac">
+      <field name="period">2019-10-01</field>
+      <field name="cac_general_value">486.40</field>
+      <field name="variation_cac_general_last_month">6</field>
+      <field name="cac_material_value">515.10</field>
+      <field name="variation_cac_material_last_month">5</field>
+      <field name="cac_labor_value">444.20</field>
+      <field name="variation_cac_labor_last_month">7.6</field>
+    </record>
+
+    <record id="cac_2019_11" model="agobras.index.cac">
+      <field name="period">2019-11-01</field>
+      <field name="cac_general_value">507.40</field>
+      <field name="variation_cac_general_last_month">4.3</field>
+      <field name="cac_material_value">532.80</field>
+      <field name="variation_cac_material_last_month">3.4</field>
+      <field name="cac_labor_value">470.20</field>
+      <field name="variation_cac_labor_last_month">5.9</field>
+    </record>
+
+    <record id="cac_2019_12" model="agobras.index.cac">
+      <field name="period">2019-12-01</field>
+      <field name="cac_general_value">513.10</field>
+      <field name="variation_cac_general_last_month">1.1</field>
+      <field name="cac_material_value">542.40</field>
+      <field name="variation_cac_material_last_month">1.8</field>
+      <field name="cac_labor_value">470.20</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2020_01" model="agobras.index.cac">
+      <field name="period">2020-01-01</field>
+      <field name="cac_general_value">539.60</field>
+      <field name="variation_cac_general_last_month">5.2</field>
+      <field name="cac_material_value">552.40</field>
+      <field name="variation_cac_material_last_month">1.8</field>
+      <field name="cac_labor_value">520.70</field>
+      <field name="variation_cac_labor_last_month">10.7</field>
+    </record>
+
+    <record id="cac_2020_02" model="agobras.index.cac">
+      <field name="period">2020-02-01</field>
+      <field name="cac_general_value">560.20</field>
+      <field name="variation_cac_general_last_month">3.8</field>
+      <field name="cac_material_value">564.60</field>
+      <field name="variation_cac_material_last_month">2.2</field>
+      <field name="cac_labor_value">553.70</field>
+      <field name="variation_cac_labor_last_month">6.3</field>
+    </record>
+
+    <record id="cac_2020_03" model="agobras.index.cac">
+      <field name="period">2020-03-01</field>
+      <field name="cac_general_value">565.30</field>
+      <field name="variation_cac_general_last_month">0.9</field>
+      <field name="cac_material_value">572.90</field>
+      <field name="variation_cac_material_last_month">1.5</field>
+      <field name="cac_labor_value">554.10</field>
+      <field name="variation_cac_labor_last_month">0.1</field>
+    </record>
+
+    <record id="cac_2020_04" model="agobras.index.cac">
+      <field name="period">2020-04-01</field>
+      <field name="cac_general_value">573.00</field>
+      <field name="variation_cac_general_last_month">1.4</field>
+      <field name="cac_material_value">584.60</field>
+      <field name="variation_cac_material_last_month">2</field>
+      <field name="cac_labor_value">556.00</field>
+      <field name="variation_cac_labor_last_month">0.3</field>
+    </record>
+
+    <record id="cac_2020_05" model="agobras.index.cac">
+      <field name="period">2020-05-01</field>
+      <field name="cac_general_value">588.10</field>
+      <field name="variation_cac_general_last_month">2.6</field>
+      <field name="cac_material_value">606.90</field>
+      <field name="variation_cac_material_last_month">3.8</field>
+      <field name="cac_labor_value">560.50</field>
+      <field name="variation_cac_labor_last_month">0.8</field>
+    </record>
+
+    <record id="cac_2020_06" model="agobras.index.cac">
+      <field name="period">2020-06-01</field>
+      <field name="cac_general_value">598.60</field>
+      <field name="variation_cac_general_last_month">1.8</field>
+      <field name="cac_material_value">624.00</field>
+      <field name="variation_cac_material_last_month">2.8</field>
+      <field name="cac_labor_value">561.30</field>
+      <field name="variation_cac_labor_last_month">0.1</field>
+    </record>
+
+    <record id="cac_2020_07" model="agobras.index.cac">
+      <field name="period">2020-07-01</field>
+      <field name="cac_general_value">615.20</field>
+      <field name="variation_cac_general_last_month">2.8</field>
+      <field name="cac_material_value">651.80</field>
+      <field name="variation_cac_material_last_month">4.5</field>
+      <field name="cac_labor_value">561.60</field>
+      <field name="variation_cac_labor_last_month">0.1</field>
+    </record>
+
+    <record id="cac_2020_08" model="agobras.index.cac">
+      <field name="period">2020-08-01</field>
+      <field name="cac_general_value">631.50</field>
+      <field name="variation_cac_general_last_month">2.6</field>
+      <field name="cac_material_value">679.30</field>
+      <field name="variation_cac_material_last_month">4.2</field>
+      <field name="cac_labor_value">561.60</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2020_09" model="agobras.index.cac">
+      <field name="period">2020-09-01</field>
+      <field name="cac_general_value">655.80</field>
+      <field name="variation_cac_general_last_month">3.8</field>
+      <field name="cac_material_value">717.60</field>
+      <field name="variation_cac_material_last_month">5.6</field>
+      <field name="cac_labor_value">565.20</field>
+      <field name="variation_cac_labor_last_month">0.6</field>
+    </record>
+
+    <record id="cac_2020_10" model="agobras.index.cac">
+      <field name="period">2020-10-01</field>
+      <field name="cac_general_value">695.10</field>
+      <field name="variation_cac_general_last_month">6</field>
+      <field name="cac_material_value">780.70</field>
+      <field name="variation_cac_material_last_month">8.8</field>
+      <field name="cac_labor_value">569.80</field>
+      <field name="variation_cac_labor_last_month">0.8</field>
+    </record>
+
+    <record id="cac_2020_11" model="agobras.index.cac">
+      <field name="period">2020-11-01</field>
+      <field name="cac_general_value">763.40</field>
+      <field name="variation_cac_general_last_month">9.8</field>
+      <field name="cac_material_value">833.00</field>
+      <field name="variation_cac_material_last_month">6.7</field>
+      <field name="cac_labor_value">661.40</field>
+      <field name="variation_cac_labor_last_month">16.1</field>
+    </record>
+
+    <record id="cac_2020_12" model="agobras.index.cac">
+      <field name="period">2020-12-01</field>
+      <field name="cac_general_value">794.40</field>
+      <field name="variation_cac_general_last_month">4.1</field>
+      <field name="cac_material_value">884.80</field>
+      <field name="variation_cac_material_last_month">6.2</field>
+      <field name="cac_labor_value">662.00</field>
+      <field name="variation_cac_labor_last_month">0.1</field>
+    </record>
+
+    <record id="cac_2021_01" model="agobras.index.cac">
+      <field name="period">2021-01-01</field>
+      <field name="cac_general_value">824.90</field>
+      <field name="variation_cac_general_last_month">3.8</field>
+      <field name="cac_material_value">936.10</field>
+      <field name="variation_cac_material_last_month">5.8</field>
+      <field name="cac_labor_value">662.00</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2021_02" model="agobras.index.cac">
+      <field name="period">2021-02-01</field>
+      <field name="cac_general_value">872.70</field>
+      <field name="variation_cac_general_last_month">5.8</field>
+      <field name="cac_material_value">987.40</field>
+      <field name="variation_cac_material_last_month">5.5</field>
+      <field name="cac_labor_value">704.70</field>
+      <field name="variation_cac_labor_last_month">6.5</field>
+    </record>
+
+    <record id="cac_2021_03" model="agobras.index.cac">
+      <field name="period">2021-03-01</field>
+      <field name="cac_general_value">896.70</field>
+      <field name="variation_cac_general_last_month">2.8</field>
+      <field name="cac_material_value">1027.50</field>
+      <field name="variation_cac_material_last_month">4.1</field>
+      <field name="cac_labor_value">704.90</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2021_04" model="agobras.index.cac">
+      <field name="period">2021-04-01</field>
+      <field name="cac_general_value">959.10</field>
+      <field name="variation_cac_general_last_month">7</field>
+      <field name="cac_material_value">1074.20</field>
+      <field name="variation_cac_material_last_month">4.5</field>
+      <field name="cac_labor_value">790.30</field>
+      <field name="variation_cac_labor_last_month">12.1</field>
+    </record>
+
+    <record id="cac_2021_05" model="agobras.index.cac">
+      <field name="period">2021-05-01</field>
+      <field name="cac_general_value">988.40</field>
+      <field name="variation_cac_general_last_month">3.1</field>
+      <field name="cac_material_value">1122.30</field>
+      <field name="variation_cac_material_last_month">4.5</field>
+      <field name="cac_labor_value">792.20</field>
+      <field name="variation_cac_labor_last_month">0.2</field>
+    </record>
+
+    <record id="cac_2021_06" model="agobras.index.cac">
+      <field name="period">2021-06-01</field>
+      <field name="cac_general_value">1011.30</field>
+      <field name="variation_cac_general_last_month">2.3</field>
+      <field name="cac_material_value">1160.80</field>
+      <field name="variation_cac_material_last_month">3.4</field>
+      <field name="cac_labor_value">792.30</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2021_07" model="agobras.index.cac">
+      <field name="period">2021-07-01</field>
+      <field name="cac_general_value">1065.80</field>
+      <field name="variation_cac_general_last_month">5.4</field>
+      <field name="cac_material_value">1205.00</field>
+      <field name="variation_cac_material_last_month">3.8</field>
+      <field name="cac_labor_value">861.40</field>
+      <field name="variation_cac_labor_last_month">8.7</field>
+    </record>
+
+    <record id="cac_2021_08" model="agobras.index.cac">
+      <field name="period">2021-08-01</field>
+      <field name="cac_general_value">1089.80</field>
+      <field name="variation_cac_general_last_month">2.3</field>
+      <field name="cac_material_value">1245.70</field>
+      <field name="variation_cac_material_last_month">3.4</field>
+      <field name="cac_labor_value">861.40</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2021_09" model="agobras.index.cac">
+      <field name="period">2021-09-01</field>
+      <field name="cac_general_value">1131.20</field>
+      <field name="variation_cac_general_last_month">3.8</field>
+      <field name="cac_material_value">1291.80</field>
+      <field name="variation_cac_material_last_month">3.7</field>
+      <field name="cac_labor_value">895.90</field>
+      <field name="variation_cac_labor_last_month">4</field>
+    </record>
+
+    <record id="cac_2021_10" model="agobras.index.cac">
+      <field name="period">2021-10-01</field>
+      <field name="cac_general_value">1180.20</field>
+      <field name="variation_cac_general_last_month">4.3</field>
+      <field name="cac_material_value">1341.50</field>
+      <field name="variation_cac_material_last_month">3.8</field>
+      <field name="cac_labor_value">943.60</field>
+      <field name="variation_cac_labor_last_month">5.3</field>
+    </record>
+
+    <record id="cac_2021_11" model="agobras.index.cac">
+      <field name="period">2021-11-01</field>
+      <field name="cac_general_value">1210.00</field>
+      <field name="variation_cac_general_last_month">2.5</field>
+      <field name="cac_material_value">1391.60</field>
+      <field name="variation_cac_material_last_month">3.7</field>
+      <field name="cac_labor_value">943.60</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2021_12" model="agobras.index.cac">
+      <field name="period">2021-12-01</field>
+      <field name="cac_general_value">1234.30</field>
+      <field name="variation_cac_general_last_month">2</field>
+      <field name="cac_material_value">1431.90</field>
+      <field name="variation_cac_material_last_month">2.9</field>
+      <field name="cac_labor_value">944.90</field>
+      <field name="variation_cac_labor_last_month">0.1</field>
+    </record>
+
+    <record id="cac_2022_01" model="agobras.index.cac">
+      <field name="period">2022-01-01</field>
+      <field name="cac_general_value">1281.50</field>
+      <field name="variation_cac_general_last_month">3.8</field>
+      <field name="cac_material_value">1487.10</field>
+      <field name="variation_cac_material_last_month">3.9</field>
+      <field name="cac_labor_value">980.20</field>
+      <field name="variation_cac_labor_last_month">3.7</field>
+    </record>
+
+    <record id="cac_2022_02" model="agobras.index.cac">
+      <field name="period">2022-02-01</field>
+      <field name="cac_general_value">1344.50</field>
+      <field name="variation_cac_general_last_month">4.9</field>
+      <field name="cac_material_value">1545.80</field>
+      <field name="variation_cac_material_last_month">3.9</field>
+      <field name="cac_labor_value">1049.40</field>
+      <field name="variation_cac_labor_last_month">7.1</field>
+    </record>
+
+    <record id="cac_2022_03" model="agobras.index.cac">
+      <field name="period">2022-03-01</field>
+      <field name="cac_general_value">1416.20</field>
+      <field name="variation_cac_general_last_month">5.3</field>
+      <field name="cac_material_value">1624.60</field>
+      <field name="variation_cac_material_last_month">5.1</field>
+      <field name="cac_labor_value">1110.70</field>
+      <field name="variation_cac_labor_last_month">5.8</field>
+    </record>
+
+    <record id="cac_2022_04" model="agobras.index.cac">
+      <field name="period">2022-04-01</field>
+      <field name="cac_general_value">1467.20</field>
+      <field name="variation_cac_general_last_month">3.6</field>
+      <field name="cac_material_value">1709.90</field>
+      <field name="variation_cac_material_last_month">5.3</field>
+      <field name="cac_labor_value">1111.50</field>
+      <field name="variation_cac_labor_last_month">0.1</field>
+    </record>
+
+    <record id="cac_2022_05" model="agobras.index.cac">
+      <field name="period">2022-05-01</field>
+      <field name="cac_general_value">1563.90</field>
+      <field name="variation_cac_general_last_month">6.6</field>
+      <field name="cac_material_value">1801.70</field>
+      <field name="variation_cac_material_last_month">5.4</field>
+      <field name="cac_labor_value">1215.20</field>
+      <field name="variation_cac_labor_last_month">9.3</field>
+    </record>
+
+    <record id="cac_2022_06" model="agobras.index.cac">
+      <field name="period">2022-06-01</field>
+      <field name="cac_general_value">1670.20</field>
+      <field name="variation_cac_general_last_month">6.8</field>
+      <field name="cac_material_value">1907.40</field>
+      <field name="variation_cac_material_last_month">5.9</field>
+      <field name="cac_labor_value">1322.60</field>
+      <field name="variation_cac_labor_last_month">8.8</field>
+    </record>
+
+    <record id="cac_2022_07" model="agobras.index.cac">
+      <field name="period">2022-07-01</field>
+      <field name="cac_general_value">1784.00</field>
+      <field name="variation_cac_general_last_month">6.8</field>
+      <field name="cac_material_value">2098.70</field>
+      <field name="variation_cac_material_last_month">10</field>
+      <field name="cac_labor_value">1322.60</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2022_08" model="agobras.index.cac">
+      <field name="period">2022-08-01</field>
+      <field name="cac_general_value">1905.90</field>
+      <field name="variation_cac_general_last_month">6.8</field>
+      <field name="cac_material_value">2245.60</field>
+      <field name="variation_cac_material_last_month">7</field>
+      <field name="cac_labor_value">1407.60</field>
+      <field name="variation_cac_labor_last_month">6.4</field>
+    </record>
+
+    <record id="cac_2022_09" model="agobras.index.cac">
+      <field name="period">2022-09-01</field>
+      <field name="cac_general_value">2051.90</field>
+      <field name="variation_cac_general_last_month">7.7</field>
+      <field name="cac_material_value">2399.40</field>
+      <field name="variation_cac_material_last_month">6.8</field>
+      <field name="cac_labor_value">1541.90</field>
+      <field name="variation_cac_labor_last_month">9.5</field>
+    </record>
+
+    <record id="cac_2022_10" model="agobras.index.cac">
+      <field name="period">2022-10-01</field>
+      <field name="cac_general_value">2211.90</field>
+      <field name="variation_cac_general_last_month">7.8</field>
+      <field name="cac_material_value">2573.00</field>
+      <field name="variation_cac_material_last_month">7.2</field>
+      <field name="cac_labor_value">1682.60</field>
+      <field name="variation_cac_labor_last_month">9.1</field>
+    </record>
+
+    <record id="cac_2022_11" model="agobras.index.cac">
+      <field name="period">2022-11-01</field>
+      <field name="cac_general_value">2369.70</field>
+      <field name="variation_cac_general_last_month">7.1</field>
+      <field name="cac_material_value">2747.70</field>
+      <field name="variation_cac_material_last_month">6.8</field>
+      <field name="cac_labor_value">1815.70</field>
+      <field name="variation_cac_labor_last_month">7.9</field>
+    </record>
+
+    <record id="cac_2022_12" model="agobras.index.cac">
+      <field name="period">2022-12-01</field>
+      <field name="cac_general_value">2552.30</field>
+      <field name="variation_cac_general_last_month">7.7</field>
+      <field name="cac_material_value">2933.60</field>
+      <field name="variation_cac_material_last_month">6.8</field>
+      <field name="cac_labor_value">1993.40</field>
+      <field name="variation_cac_labor_last_month">9.8</field>
+    </record>
+
+    <record id="cac_2023_01" model="agobras.index.cac">
+      <field name="period">2023-01-01</field>
+      <field name="cac_general_value">2713.10</field>
+      <field name="variation_cac_general_last_month">6.3</field>
+      <field name="cac_material_value">3113.80</field>
+      <field name="variation_cac_material_last_month">6.1</field>
+      <field name="cac_labor_value">2125.60</field>
+      <field name="variation_cac_labor_last_month">6.6</field>
+    </record>
+
+    <record id="cac_2023_02" model="agobras.index.cac">
+      <field name="period">2023-02-01</field>
+      <field name="cac_general_value">2865.30</field>
+      <field name="variation_cac_general_last_month">5.6</field>
+      <field name="cac_material_value">3276.50</field>
+      <field name="variation_cac_material_last_month">5.2</field>
+      <field name="cac_labor_value">2262.70</field>
+      <field name="variation_cac_labor_last_month">6.4</field>
+    </record>
+
+    <record id="cac_2023_03" model="agobras.index.cac">
+      <field name="period">2023-03-01</field>
+      <field name="cac_general_value">2998.70</field>
+      <field name="variation_cac_general_last_month">4.7</field>
+      <field name="cac_material_value">3482.10</field>
+      <field name="variation_cac_material_last_month">6.3</field>
+      <field name="cac_labor_value">2290.20</field>
+      <field name="variation_cac_labor_last_month">1.2</field>
+    </record>
+
+    <record id="cac_2023_04" model="agobras.index.cac">
+      <field name="period">2023-04-01</field>
+      <field name="cac_general_value">3228.50</field>
+      <field name="variation_cac_general_last_month">7.7</field>
+      <field name="cac_material_value">3740.90</field>
+      <field name="variation_cac_material_last_month">7.4</field>
+      <field name="cac_labor_value">2477.50</field>
+      <field name="variation_cac_labor_last_month">8.2</field>
+    </record>
+
+    <record id="cac_2023_05" model="agobras.index.cac">
+      <field name="period">2023-05-01</field>
+      <field name="cac_general_value">3448.30</field>
+      <field name="variation_cac_general_last_month">6.8</field>
+      <field name="cac_material_value">3985.60</field>
+      <field name="variation_cac_material_last_month">6.5</field>
+      <field name="cac_labor_value">2660.90</field>
+      <field name="variation_cac_labor_last_month">7.4</field>
+    </record>
+
+    <record id="cac_2023_06" model="agobras.index.cac">
+      <field name="period">2023-06-01</field>
+      <field name="cac_general_value">3662.20</field>
+      <field name="variation_cac_general_last_month">6.2</field>
+      <field name="cac_material_value">4282.60</field>
+      <field name="variation_cac_material_last_month">7.5</field>
+      <field name="cac_labor_value">2752.80</field>
+      <field name="variation_cac_labor_last_month">3.5</field>
+    </record>
+
+    <record id="cac_2023_07" model="agobras.index.cac">
+      <field name="period">2023-07-01</field>
+      <field name="cac_general_value">4001.90</field>
+      <field name="variation_cac_general_last_month">9.3</field>
+      <field name="cac_material_value">4678.30</field>
+      <field name="variation_cac_material_last_month">9.2</field>
+      <field name="cac_labor_value">3010.50</field>
+      <field name="variation_cac_labor_last_month">9.4</field>
+    </record>
+
+    <record id="cac_2023_08" model="agobras.index.cac">
+      <field name="period">2023-08-01</field>
+      <field name="cac_general_value">4789.70</field>
+      <field name="variation_cac_general_last_month">19.7</field>
+      <field name="cac_material_value">5707.80</field>
+      <field name="variation_cac_material_last_month">22</field>
+      <field name="cac_labor_value">3444.10</field>
+      <field name="variation_cac_labor_last_month">14.4</field>
+    </record>
+
+    <record id="cac_2023_09" model="agobras.index.cac">
+      <field name="period">2023-09-01</field>
+      <field name="cac_general_value">5215.90</field>
+      <field name="variation_cac_general_last_month">8.9</field>
+      <field name="cac_material_value">6219.50</field>
+      <field name="variation_cac_material_last_month">9</field>
+      <field name="cac_labor_value">3744.90</field>
+      <field name="variation_cac_labor_last_month">8.7</field>
+    </record>
+
+    <record id="cac_2023_10" model="agobras.index.cac">
+      <field name="period">2023-10-01</field>
+      <field name="cac_general_value">5790.00</field>
+      <field name="variation_cac_general_last_month">11</field>
+      <field name="cac_material_value">6979.60</field>
+      <field name="variation_cac_material_last_month">12.2</field>
+      <field name="cac_labor_value">4046.50</field>
+      <field name="variation_cac_labor_last_month">8.1</field>
+    </record>
+
+    <record id="cac_2023_11" model="agobras.index.cac">
+      <field name="period">2023-11-01</field>
+      <field name="cac_general_value">6785.20</field>
+      <field name="variation_cac_general_last_month">17.2</field>
+      <field name="cac_material_value">8345.60</field>
+      <field name="variation_cac_material_last_month">19.6</field>
+      <field name="cac_labor_value">4498.00</field>
+      <field name="variation_cac_labor_last_month">11.2</field>
+    </record>
+
+    <record id="cac_2023_12" model="agobras.index.cac">
+      <field name="period">2023-12-01</field>
+      <field name="cac_general_value">9049.80</field>
+      <field name="variation_cac_general_last_month">33.4</field>
+      <field name="cac_material_value">11806.70</field>
+      <field name="variation_cac_material_last_month">41.5</field>
+      <field name="cac_labor_value">5009.00</field>
+      <field name="variation_cac_labor_last_month">11.4</field>
+    </record>
+
+    <record id="cac_2024_01" model="agobras.index.cac">
+      <field name="period">2024-01-01</field>
+      <field name="cac_general_value">10331.00</field>
+      <field name="variation_cac_general_last_month">14.2</field>
+      <field name="cac_material_value">13277.80</field>
+      <field name="variation_cac_material_last_month">12.5</field>
+      <field name="cac_labor_value">6011.70</field>
+      <field name="variation_cac_labor_last_month">20</field>
+    </record>
+
+    <record id="cac_2024_02" model="agobras.index.cac">
+      <field name="period">2024-02-01</field>
+      <field name="cac_general_value">11228.30</field>
+      <field name="variation_cac_general_last_month">8.7</field>
+      <field name="cac_material_value">14214.40</field>
+      <field name="variation_cac_material_last_month">7.1</field>
+      <field name="cac_labor_value">6851.60</field>
+      <field name="variation_cac_labor_last_month">14</field>
+    </record>
+
+    <record id="cac_2024_03" model="agobras.index.cac">
+      <field name="period">2024-03-01</field>
+      <field name="cac_general_value">11669.00</field>
+      <field name="variation_cac_general_last_month">3.9</field>
+      <field name="cac_material_value">14955.80</field>
+      <field name="variation_cac_material_last_month">5.2</field>
+      <field name="cac_labor_value">6851.60</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2024_04" model="agobras.index.cac">
+      <field name="period">2024-04-01</field>
+      <field name="cac_general_value">12216.20</field>
+      <field name="variation_cac_general_last_month">4.7</field>
+      <field name="cac_material_value">15226.80</field>
+      <field name="variation_cac_material_last_month">1.8</field>
+      <field name="cac_labor_value">7803.50</field>
+      <field name="variation_cac_labor_last_month">13.9</field>
+    </record>
+
+    <record id="cac_2024_05" model="agobras.index.cac">
+      <field name="period">2024-05-01</field>
+      <field name="cac_general_value">12747.40</field>
+      <field name="variation_cac_general_last_month">4.3</field>
+      <field name="cac_material_value">15537.50</field>
+      <field name="variation_cac_material_last_month">2</field>
+      <field name="cac_labor_value">8657.90</field>
+      <field name="variation_cac_labor_last_month">10.9</field>
+    </record>
+
+    <record id="cac_2024_06" model="agobras.index.cac">
+      <field name="period">2024-06-01</field>
+      <field name="cac_general_value">13295.80</field>
+      <field name="variation_cac_general_last_month">4.3</field>
+      <field name="cac_material_value">15811.70</field>
+      <field name="variation_cac_material_last_month">1.8</field>
+      <field name="cac_labor_value">9608.30</field>
+      <field name="variation_cac_labor_last_month">11</field>
+    </record>
+
+    <record id="cac_2024_07" model="agobras.index.cac">
+      <field name="period">2024-07-01</field>
+      <field name="cac_general_value">13574.80</field>
+      <field name="variation_cac_general_last_month">2.1</field>
+      <field name="cac_material_value">16281.00</field>
+      <field name="variation_cac_material_last_month">3</field>
+      <field name="cac_labor_value">9608.30</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
+    <record id="cac_2024_08" model="agobras.index.cac">
+      <field name="period">2024-08-01</field>
+      <field name="cac_general_value">14017.60</field>
+      <field name="variation_cac_general_last_month">3.3</field>
+      <field name="cac_material_value">16700.00</field>
+      <field name="variation_cac_material_last_month">2.6</field>
+      <field name="cac_labor_value">10084.90</field>
+      <field name="variation_cac_labor_last_month">5</field>
+    </record>
+
+    <record id="cac_2024_09" model="agobras.index.cac">
+      <field name="period">2024-09-01</field>
+      <field name="cac_general_value">14366.90</field>
+      <field name="variation_cac_general_last_month">2.5</field>
+      <field name="cac_material_value">17016.60</field>
+      <field name="variation_cac_material_last_month">1.9</field>
+      <field name="cac_labor_value">10483.30</field>
+      <field name="variation_cac_labor_last_month">4</field>
+    </record>
+
+    <record id="cac_2024_10" model="agobras.index.cac">
+      <field name="period">2024-10-01</field>
+      <field name="cac_general_value">14614.90</field>
+      <field name="variation_cac_general_last_month">1.7</field>
+      <field name="cac_material_value">17149.90</field>
+      <field name="variation_cac_material_last_month">0.8</field>
+      <field name="cac_labor_value">10899.20</field>
+      <field name="variation_cac_labor_last_month">4</field>
+    </record>
+
+    <record id="cac_2024_11" model="agobras.index.cac">
+      <field name="period">2024-11-01</field>
+      <field name="cac_general_value">15043.00</field>
+      <field name="variation_cac_general_last_month">2.9</field>
+      <field name="cac_material_value">17375.70</field>
+      <field name="variation_cac_material_last_month">1.3</field>
+      <field name="cac_labor_value">11624.10</field>
+      <field name="variation_cac_labor_last_month">6.7</field>
+    </record>
+
+    <record id="cac_2024_12" model="agobras.index.cac">
+      <field name="period">2024-12-01</field>
+      <field name="cac_general_value">15356.40</field>
+      <field name="variation_cac_general_last_month">2.1</field>
+      <field name="cac_material_value">17585.10</field>
+      <field name="variation_cac_material_last_month">1.2</field>
+      <field name="cac_labor_value">12089.70</field>
+      <field name="variation_cac_labor_last_month">4</field>
+    </record>
+
+    <record id="cac_2025_01" model="agobras.index.cac">
+      <field name="period">2025-01-01</field>
+      <field name="cac_general_value">15503.40</field>
+      <field name="variation_cac_general_last_month">1</field>
+      <field name="cac_material_value">17825.20</field>
+      <field name="variation_cac_material_last_month">1.4</field>
+      <field name="cac_labor_value">12100.20</field>
+      <field name="variation_cac_labor_last_month">0.1</field>
+    </record>
+
+    <record id="cac_2025_02" model="agobras.index.cac">
+      <field name="period">2025-02-01</field>
+      <field name="cac_general_value">15852.40</field>
+      <field name="variation_cac_general_last_month">2.3</field>
+      <field name="cac_material_value">17967.50</field>
+      <field name="variation_cac_material_last_month">0.8</field>
+      <field name="cac_labor_value">12752.30</field>
+      <field name="variation_cac_labor_last_month">5.4</field>
+    </record>
+
+    <record id="cac_2025_03" model="agobras.index.cac">
+      <field name="period">2025-03-01</field>
+      <field name="cac_general_value">15995.40</field>
+      <field name="variation_cac_general_last_month">0.9</field>
+      <field name="cac_material_value">18122.50</field>
+      <field name="variation_cac_material_last_month">0.9</field>
+      <field name="cac_labor_value">12877.80</field>
+      <field name="variation_cac_labor_last_month">1</field>
+    </record>
+
+    <record id="cac_2025_04" model="agobras.index.cac">
+      <field name="period">2025-04-01</field>
+      <field name="cac_general_value">16253.50</field>
+      <field name="variation_cac_general_last_month">1.6</field>
+      <field name="cac_material_value">18640.10</field>
+      <field name="variation_cac_material_last_month">2.9</field>
+      <field name="cac_labor_value">12755.30</field>
+      <field name="variation_cac_labor_last_month">-1</field>
+    </record>
+
     <record id="cac_2025_05" model="agobras.index.cac">
       <field name="period">2025-05-01</field>
-      <field name="cac_value">1.038</field>
-      <field name="variation">0.010</field>
+      <field name="cac_general_value">16521.30</field>
+      <field name="variation_cac_general_last_month">1.6</field>
+      <field name="cac_material_value">18695.20</field>
+      <field name="variation_cac_material_last_month">0.3</field>
+      <field name="cac_labor_value">13334.90</field>
+      <field name="variation_cac_labor_last_month">4.5</field>
     </record>
+
+    <record id="cac_2025_06" model="agobras.index.cac">
+      <field name="period">2025-06-01</field>
+      <field name="cac_general_value">16643.40</field>
+      <field name="variation_cac_general_last_month">0.7</field>
+      <field name="cac_material_value">18826.50</field>
+      <field name="variation_cac_material_last_month">0.7</field>
+      <field name="cac_labor_value">13443.50</field>
+      <field name="variation_cac_labor_last_month">0.8</field>
+    </record>
+
+    <record id="cac_2025_07" model="agobras.index.cac">
+      <field name="period">2025-07-01</field>
+      <field name="cac_general_value">16939.50</field>
+      <field name="variation_cac_general_last_month">1.8</field>
+      <field name="cac_material_value">19141.70</field>
+      <field name="variation_cac_material_last_month">1.7</field>
+      <field name="cac_labor_value">13711.80</field>
+      <field name="variation_cac_labor_last_month">2</field>
+    </record>
+
+    <record id="cac_2025_08" model="agobras.index.cac">
+      <field name="period">2025-08-01</field>
+      <field name="cac_general_value">16939.50</field>
+      <field name="variation_cac_general_last_month">0</field>
+      <field name="cac_material_value">19141.70</field>
+      <field name="variation_cac_material_last_month">0</field>
+      <field name="cac_labor_value">13711.80</field>
+      <field name="variation_cac_labor_last_month">0</field>
+    </record>
+
   </data>
 </odoo>
-

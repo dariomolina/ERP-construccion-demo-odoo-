@@ -1,5 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_agobras_cac_admin,agobras.index.cac admin,model_agobras_index_cac,agobras_base.group_admin,1,1,1,1
-access_agobras_cac_user,agobras.index.cac user,model_agobras_index_cac,agobras_base.group_jefe_obra,1,0,0,0
-access_agobras_cac_internal,agobras.index.cac internal read,model_agobras_index_cac,base.group_user,1,0,0,0
+access_agobras_cac_user,agobras.index.cac user,model_agobras_index_cac,agobras_base.group_jefe_obra,1,1,1,1
+access_agobras_cac_internal,agobras.index.cac internal,model_agobras_index_cac,base.group_user,1,1,1,1
 
