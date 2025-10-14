@@ -5,15 +5,10 @@
     <field name="arch" type="xml">
       <list>
         <field name="budget_id"/>
-        <field name="cost_type" string="Tipo de Costo"/>
         <field name="rubro_id"/>
-        <field name="item_code"/>
-        <field name="description"/>
-        <field name="plant"/>
-        <field name="qty_estimated"/>
-        <field name="unit_price_material"/>
-        <field name="unit_price_labour"/>
-        <field name="cost_total"/>
+        <field name="cost_type" string="Tipo de Costo"/>
+        <!-- period_id se inyecta desde agobras_indices -->
+        <!-- variation_last_month se inyecta desde agobras_indices -->
       </list>
     </field>
   </record>
@@ -28,33 +23,11 @@
             <group>
               <field name="budget_id"/>
               <field name="rubro_id"/>
-              <field name="product_id"/>
-              <field name="item_code"/>
-              <field name="description"/>
             </group>
             <group>
+              <!-- period_id se inyecta desde agobras_indices -->
               <field name="cost_type" string="Tipo de Costo"/>
-              <field name="unit"/>
-              <field name="plant"/>
-              <field name="qty_estimated"/>
-              <field name="indirect_pct"/>
-              <field name="tax_pct"/>
-            </group>
-          </group>
-          <group>
-            <group string="Precios unitarios">
-              <field name="unit_price_material"/>
-              <field name="unit_price_labour"/>
-              <field name="cac_index_applied"/>
-              <field name="adjusted_unit_price" readonly="1"/>
-            </group>
-            <group string="Costos">
-              <field name="cost_material" readonly="1"/>
-              <field name="cost_labour" readonly="1"/>
-              <field name="cost_direct" readonly="1"/>
-              <field name="cost_indirect" readonly="1"/>
-              <field name="taxes" readonly="1"/>
-              <field name="cost_total" readonly="1"/>
+              <!-- variation_last_month se inyecta desde agobras_indices -->
             </group>
           </group>
         </sheet>

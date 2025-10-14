@@ -1,6 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_agobras_rfq_comparison_admin,agobras.rfq.comparison admin,model_agobras_rfq_comparison,agobras_base.group_admin,1,1,1,1
-access_agobras_rfq_comparison_line_admin,agobras.rfq.comparison.line admin,model_agobras_rfq_comparison_line,agobras_base.group_admin,1,1,1,1
-access_agobras_rfq_comparison_user,agobras.rfq.comparison compras,model_agobras_rfq_comparison,agobras_base.group_compras,1,1,1,0
-access_agobras_rfq_comparison_line_user,agobras.rfq.comparison.line compras,model_agobras_rfq_comparison_line,agobras_base.group_compras,1,1,1,0
-

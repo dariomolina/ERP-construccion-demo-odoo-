@@ -9,7 +9,6 @@
         <field name="date_start"/>
         <field name="date_end"/>
         <field name="state"/>
-        <field name="total"/>
       </list>
     </field>
   </record>
@@ -40,30 +39,10 @@
             <page string="Líneas">
               <field name="line_ids">
                 <list editable="bottom">
-                  <field name="sequence"/>
                   <field name="rubro_id"/>
-                  <field name="cost_type"/>
-                  <field name="item_code"/>
-                  <field name="description"/>
-                  <field name="unit"/>
-                  <field name="plant"/>
-                  <field name="qty_estimated"/>
-                  <field name="unit_price_material"/>
-                  <field name="unit_price_labour"/>
-                  <field name="indirect_pct"/>
-                  <field name="tax_pct"/>
-                  <field name="cost_total"/>
+                  <!-- columnas inyectadas desde agobras_indices: cost_type, period_id, variation_last_month -->
                 </list>
               </field>
-            </page>
-            <page string="Totales">
-              <group>
-                <field name="total_material" readonly="1"/>
-                <field name="total_labour" readonly="1"/>
-                <field name="total_indirect" readonly="1"/>
-                <field name="total_taxes" readonly="1"/>
-                <field name="total" readonly="1"/>
-              </group>
             </page>
             <page string="Extra">
               <field name="x_extra" widget="json"/>

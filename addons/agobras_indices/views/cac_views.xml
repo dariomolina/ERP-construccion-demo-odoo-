@@ -44,5 +44,46 @@
     <field name="res_model">agobras.index.cac</field>
     <field name="view_mode">list,form</field>
   </record>
+  <!-- Vista heredada para insertar variation_last_month en agobras_presupuesto -->
+  <record id="view_agobras_budget_line_form_inherit_variation" model="ir.ui.view">
+    <field name="name">agobras.budget.line.form.inherit.variation</field>
+    <field name="model">agobras.budget.line</field>
+    <field name="inherit_id" ref="agobras_presupuesto.view_agobras_budget_line_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='cost_type']" position="after">
+        <field name="period_id"/>
+        <field name="cac_value" string="CAC (%)" readonly="1" invisible="not (period_id and cost_type)"/>
+        <field name="variation_last_month" string="Variación último mes (%)" readonly="1" invisible="not (period_id and cost_type)"/>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_agobras_budget_line_tree_inherit_variation" model="ir.ui.view">
+    <field name="name">agobras.budget.line.tree.inherit.variation</field>
+    <field name="model">agobras.budget.line</field>
+    <field name="inherit_id" ref="agobras_presupuesto.view_agobras_budget_line_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='rubro_id']" position="after">
+        <field name="cost_type"/>
+        <field name="period_id" string="CAC Período"/>
+        <field name="cac_value" string="CAC (%)"/>
+        <field name="variation_last_month" string="Variación último mes (%)"/>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_agobras_budget_form_inherit_variation" model="ir.ui.view">
+    <field name="name">agobras.budget.form.inherit.variation</field>
+    <field name="model">agobras.budget</field>
+    <field name="inherit_id" ref="agobras_presupuesto.view_agobras_budget_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='line_ids']/list/field[@name='rubro_id']" position="after">
+        <field name="cost_type"/>
+        <field name="period_id"/>
+        <field name="cac_value" readonly="1"/>
+        <field name="variation_last_month" readonly="1"/>
+      </xpath>
+    </field>
+  </record>
 </odoo>
 

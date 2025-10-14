@@ -1,6 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_agobras_progress_admin,agobras.progress admin,model_agobras_progress,agobras_base.group_admin,1,1,1,1
-access_agobras_certificate_admin,agobras.certificate admin,model_agobras_certificate,agobras_base.group_admin,1,1,1,1
-access_agobras_progress_user,agobras.progress jefe obra,model_agobras_progress,agobras_base.group_jefe_obra,1,1,1,0
-access_agobras_certificate_user,agobras.certificate certificados,model_agobras_certificate,agobras_base.group_certificados,1,1,1,0
-

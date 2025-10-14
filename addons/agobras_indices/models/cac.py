@@ -5,6 +5,7 @@ class AgobrasIndexCAC(models.Model):
     _name = "agobras.index.cac"
     _description = "Índice CAC (Origen: hoja 'CAC')"
     _order = "period desc"
+    _rec_name = "period"
 
     period = fields.Date(string="Periodo (1ro del mes)", required=True)
     cac_general_value = fields.Float(required=True, help="CAC general (%)")
@@ -17,6 +18,18 @@ class AgobrasIndexCAC(models.Model):
     _sql_constraints = [
         ("agobras_cac_period_uniq", "unique(period)", "Ya existe un índice para el período."),
     ]
+
+    def name_get(self):
+        result = []
+        for rec in self:
+            # Mostrar solo la fecha del período como etiqueta
+            label = rec.period and rec.period.strftime("%Y-%m-%d") or "-"
+            result.append((rec.id, label))
+        return result
+
+    def _compute_display_name(self):
+        for rec in self:
+            rec.display_name = rec.period and rec.period.strftime("%Y-%m-%d") or "-"
 
     @api.model
     def _cron_update_cac(self):
@@ -37,6 +50,48 @@ class AgobrasIndexCAC(models.Model):
 
 class AgobrasBudgetLineCAC(models.Model):
     _inherit = "agobras.budget.line"
+
+    period_id = fields.Many2one("agobras.index.cac", string="CAC Período")
+    variation_last_month = fields.Float(
+        string="Variación último mes (%)",
+        compute="_compute_variation_last_month",
+        readonly=True,
+        help="Muestra la variación del índice CAC del periodo seleccionado según el Tipo de Costo.",
+    )
+    cac_value = fields.Float(
+        string="CAC (%)",
+        compute="_compute_cac_value",
+        readonly=True,
+        help="Valor CAC del período de acuerdo al Tipo de Costo.",
+    )
+
+    @api.depends("period_id", "cost_type")
+    def _compute_variation_last_month(self):
+        for line in self:
+            value = 0.0
+            period = line.period_id
+            if period:
+                if line.cost_type == "general":
+                    value = period.variation_cac_general_last_month or 0.0
+                elif line.cost_type == "materiales":
+                    value = period.variation_cac_material_last_month or 0.0
+                elif line.cost_type == "mano de obra":
+                    value = period.variation_cac_labor_last_month or 0.0
+            line.variation_last_month = value
+
+    @api.depends("period_id", "cost_type")
+    def _compute_cac_value(self):
+        for line in self:
+            value = 0.0
+            period = line.period_id
+            if period:
+                if line.cost_type == "general":
+                    value = period.cac_general_value or 0.0
+                elif line.cost_type == "materiales":
+                    value = period.cac_material_value or 0.0
+                elif line.cost_type == "mano de obra":
+                    value = period.cac_labor_value or 0.0
+            line.cac_value = value
 
     def apply_cac_adjustment(self, cac_value: float, base_value: float):
         """Aplica multiplicador CAC y actualiza factor de la línea."""
